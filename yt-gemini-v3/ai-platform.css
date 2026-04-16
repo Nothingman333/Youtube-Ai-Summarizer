@@ -1,0 +1,192 @@
+/* AI Platform Common Styles - Claude, ChatGPT, NotebookLM */
+
+/* Auto-inject button styles */
+.ai-summarize-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.3);
+}
+
+.ai-summarize-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(124, 58, 237, 0.5);
+}
+
+.ai-summarize-btn:active {
+  transform: translateY(0);
+}
+
+.ai-summarize-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Toast notifications */
+.ai-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #1e1b2e;
+  border: 1px solid rgba(124, 58, 237, 0.5);
+  border-radius: 12px;
+  color: #e2d9f3;
+  font-family: 'Google Sans', sans-serif;
+  font-size: 13px;
+  padding: 12px 22px;
+  z-index: 9999999;
+  opacity: 0;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  white-space: nowrap;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.ai-toast.ai-toast-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.ai-toast-success {
+  border-color: rgba(52, 211, 153, 0.5);
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.ai-toast-error {
+  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(248, 113, 113, 0.1);
+}
+
+/* Loading spinner */
+.ai-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: ai-spin 0.7s linear infinite;
+}
+
+@keyframes ai-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Progress indicator */
+.ai-progress-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #1e1b2e;
+  border: 1px solid rgba(124, 58, 237, 0.3);
+  border-radius: 12px;
+  padding: 16px;
+  z-index: 9999998;
+  max-width: 320px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.ai-progress-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: #e2d9f3;
+  font-size: 13px;
+}
+
+.ai-progress-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ai-progress-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.ai-progress-step.active {
+  color: #a78bfa;
+}
+
+.ai-progress-step.completed {
+  color: #34d399;
+}
+
+.ai-progress-step .step-icon {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Error container */
+.ai-error-container {
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px;
+  color: #fca5a5;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ai-error-container h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ai-error-container ul {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+/* Platform-specific adjustments */
+/* Claude */
+body.claude-theme .ai-summarize-btn {
+  background: linear-gradient(135deg, #d97757, #f5a6a6);
+  box-shadow: 0 4px 16px rgba(217, 119, 87, 0.3);
+}
+
+body.claude-theme .ai-summarize-btn:hover {
+  box-shadow: 0 6px 24px rgba(217, 119, 87, 0.5);
+}
+
+/* ChatGPT */
+body.chatgpt-theme .ai-summarize-btn {
+  background: linear-gradient(135deg, #10a37f, #34d399);
+  box-shadow: 0 4px 16px rgba(16, 163, 127, 0.3);
+}
+
+body.chatgpt-theme .ai-summarize-btn:hover {
+  box-shadow: 0 6px 24px rgba(16, 163, 127, 0.5);
+}
+
+/* NotebookLM */
+body.notebooklm-theme .ai-summarize-btn {
+  background: linear-gradient(135deg, #ff6b6b, #feca57);
+  box-shadow: 0 4px 16px rgba(255, 107, 107, 0.3);
+}
+
+body.notebooklm-theme .ai-summarize-btn:hover {
+  box-shadow: 0 6px 24px rgba(255, 107, 107, 0.5);
+}

@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube AI Summarize Pro",
+  "version": "3.0",
+  "description": "Summarize YouTube videos with multiple AI support (Gemini, Claude, ChatGPT, NotebookLM) + Style References + Transcript + History",
+  "permissions": ["tabs", "activeTab", "storage", "scripting"],
+  "host_permissions": [
+    "*://www.youtube.com/*",
+    "*://gemini.google.com/*",
+    "*://claude.ai/*",
+    "*://chat.openai.com/*",
+    "*://notebooklm.google.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://gemini.google.com/*"],
+      "js": ["gemini.js", "gemini-style.js"],
+      "css": ["gemini-style.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://claude.ai/*"],
+      "js": ["claude.js"],
+      "css": ["ai-platform.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://chat.openai.com/*"],
+      "js": ["chatgpt.js"],
+      "css": ["ai-platform.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://notebooklm.google.com/*"],
+      "js": ["notebooklm.js"],
+      "css": ["ai-platform.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}

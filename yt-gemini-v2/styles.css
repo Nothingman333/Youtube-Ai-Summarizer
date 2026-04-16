@@ -1,0 +1,172 @@
+/* YouTube Gemini Özetle - Button Styles */
+
+#gemini-summarize-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 16px;
+  height: 36px;
+  border: none;
+  border-radius: 18px;
+  background: #0f0f0f;
+  color: #fff;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-left: 8px;
+  vertical-align: middle;
+  z-index: 10;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+
+  /* Animated border via conic-gradient */
+  --border-width: 2px;
+}
+
+/* Animated rainbow border using pseudo-element */
+#gemini-summarize-btn::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--border-width));
+  border-radius: 20px;
+  background: conic-gradient(
+    from var(--angle, 0deg),
+    #ff6ec7,
+    #a78bfa,
+    #60a5fa,
+    #34d399,
+    #fbbf24,
+    #f87171,
+    #ff6ec7
+  );
+  z-index: -2;
+  animation: rotate-border 3s linear infinite;
+}
+
+/* Inner background to mask the border effect */
+#gemini-summarize-btn::after {
+  content: '';
+  position: absolute;
+  inset: var(--border-width);
+  border-radius: 16px;
+  background: #111;
+  z-index: -1;
+  transition: background 0.3s ease;
+}
+
+/* Glow effect */
+#gemini-summarize-btn {
+  box-shadow:
+    0 0 8px rgba(167, 139, 250, 0.4),
+    0 0 16px rgba(96, 165, 250, 0.2),
+    0 0 32px rgba(52, 211, 153, 0.1);
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+#gemini-summarize-btn:hover {
+  transform: scale(1.04);
+  box-shadow:
+    0 0 12px rgba(167, 139, 250, 0.7),
+    0 0 24px rgba(96, 165, 250, 0.4),
+    0 0 48px rgba(52, 211, 153, 0.2);
+}
+
+#gemini-summarize-btn:hover::after {
+  background: #1a1a2e;
+}
+
+#gemini-summarize-btn:active {
+  transform: scale(0.97);
+}
+
+/* Icon styles */
+#gemini-summarize-btn .gem-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: spin-star 4s ease-in-out infinite;
+}
+
+#gemini-summarize-btn .gem-text {
+  letter-spacing: 0.03em;
+  background: linear-gradient(135deg, #c4b5fd, #93c5fd, #6ee7b7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600;
+}
+
+/* Keyframes */
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotate-border {
+  to {
+    --angle: 360deg;
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 8px rgba(167, 139, 250, 0.4),
+      0 0 16px rgba(96, 165, 250, 0.2),
+      0 0 32px rgba(52, 211, 153, 0.1);
+  }
+  33% {
+    box-shadow:
+      0 0 10px rgba(96, 165, 250, 0.5),
+      0 0 20px rgba(52, 211, 153, 0.3),
+      0 0 36px rgba(251, 191, 36, 0.1);
+  }
+  66% {
+    box-shadow:
+      0 0 10px rgba(52, 211, 153, 0.5),
+      0 0 20px rgba(251, 191, 36, 0.3),
+      0 0 36px rgba(167, 139, 250, 0.1);
+  }
+}
+
+@keyframes spin-star {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(15deg) scale(1.1); }
+  75% { transform: rotate(-15deg) scale(1.1); }
+}
+
+/* Dark mode compatibility */
+html[dark] #gemini-summarize-btn::after,
+ytd-app[dark] #gemini-summarize-btn::after {
+  background: #0f0f0f;
+}
+
+/* Ko-fi inline button — sits next to Summarize */
+#gemini-kofi-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 94, 91, 0.12);
+  border: 1.5px solid rgba(255, 94, 91, 0.35);
+  color: #ff5e5b;
+  font-size: 15px;
+  text-decoration: none;
+  margin-left: 6px;
+  vertical-align: middle;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+  flex-shrink: 0;
+}
+#gemini-kofi-inline:hover {
+  background: rgba(255, 94, 91, 0.25);
+  border-color: #ff5e5b;
+  transform: scale(1.1);
+}
+#gemini-kofi-inline:active {
+  transform: scale(0.95);
+}
