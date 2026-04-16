@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Gemini Summarize",
+  "version": "1.2",
+  "description": "Summarize YouTube videos + add Style References to Gemini",
+  "permissions": ["tabs", "activeTab", "storage"],
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://gemini.google.com/*"],
+      "js": ["gemini.js", "gemini-style.js"],
+      "css": ["gemini-style.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
